@@ -13,15 +13,22 @@
         </div>
 
         <div class="auth-card">
-            {% if error %}
-            <div class="auth-error">{{ error }}</div>
-            {% endif %}
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% for category, message in messages %}
+                    {% if category == 'error' %}
+                    <div class="auth-error">{{ message }}</div>
+                    {% elif category == 'success' %}
+                    <div class="auth-success">{{ message }}</div>
+                    {% endif %}
+                {% endfor %}
+            {% endwith %}
 
-            <form method="POST" action="/login">
+            <form method="POST" action="{{ url_for('login') }}">
                 <div class="form-group">
                     <label for="email">Email address</label>
                     <input type="email" id="email" name="email"
                            class="form-input" placeholder="nitish@example.com"
+                           value="{{ email or '' }}"
                            required autofocus>
                 </div>
                 <div class="form-group">
